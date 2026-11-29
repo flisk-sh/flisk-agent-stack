@@ -2,15 +2,17 @@ import { createServer } from 'node:http';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { z } from 'zod';
+import { SERVER_CARD_PATHS, originOf, serverCardJson } from './server-card';
+import { SERVER_INFO, TOOL_INFO } from './tools';
 
 // A new McpServer per request keeps the endpoint stateless, so there is no session to lose when the container restarts.
 function buildServer() {
-  const server = new McpServer({ name: 'tools', version: '1.0.0' });
+  const server = new McpServer(SERVER_INFO);
 
   // Add your tools, resources and prompts here. This one is a placeholder you can delete.
   server.registerTool(
     'echo',
-    { description: 'Echo a message back', inputSchema: { message: z.string() } },
+    { description: TOOL_INFO[0].description, inputSchema: { message: z.string() } },
     async ({ message }) => ({ content: [{ type: 'text', text: message }] })
   );
 
@@ -31,6 +33,15 @@ const httpServer = createServer(async (req, res) => {
   if (path === '/health') {
     res.setHeader('content-type', 'application/json');
     res.end(JSON.stringify({ status: 'ok', service: 'tools' }));
+    return;
+  }
+
+  // The MCP Server Card (/.well-known/mcp-server-card.json), so an agent can find /mcp without being told.
+  if (SERVER_CARD_PATHS.includes(path) && (req.method === 'GET' || req.method === 'HEAD')) {
+    res.setHeader('content-type', 'application/json; charset=utf-8');
+    res.setHeader('cache-control', 'public, max-age=3600');
+    res.setHeader('access-control-allow-origin', '*');
+    res.end(req.method === 'HEAD' ? undefined : serverCardJson(originOf(req.headers)));
     return;
   }
 
