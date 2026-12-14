@@ -1,6 +1,6 @@
 # Flisk Agent Stack
 
-[![Uses Flisk CLI](https://img.shields.io/badge/Uses-Flisk%20CLI-blue?style=flat-square&logo=github)](https://github.com/flisk-sh/flisk)
+[![Uses Flisk CLI](https://img.shields.io/badge/Uses-Flisk%20CLI-blue?style=flat-square&logo=github)](https://github.com/flisk-sh/flisk-cli)
 
 Starter landscape for AI agents on Flisk: a Bun agent resource, an MCP tool server, Postgres, and NATS.
 
@@ -9,7 +9,7 @@ Starter landscape for AI agents on Flisk: a Bun agent resource, an MCP tool serv
 - Docker running
 - Tilt installed
 - Bun installed
-- [Flisk CLI](https://github.com/flisk-sh/flisk)
+- [Flisk CLI](https://github.com/flisk-sh/flisk-cli)
 
 ## Quick start
 
@@ -65,4 +65,4 @@ flisk resource my-agent --type agent --stack agents --durability files
 flisk resource my-tools --type mcp --stack agents
 ```
 
-See [flisk](https://github.com/flisk-sh/flisk) and the website [llms.txt](https://flisk.sh/llms.txt) for the full contract.
+See [flisk](https://github.com/flisk-sh/flisk-cli) and the website [llms.txt](https://flisk.sh/llms.txt) for the full contract.
