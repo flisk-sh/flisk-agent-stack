@@ -42,7 +42,7 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.4.3
-      - run: bun install --frozen-lockfile
+      - run: bun install --ignore-scripts --frozen-lockfile
       - run: bunx tsc --noEmit
       - run: bunx vitest run
 
@@ -63,5 +63,5 @@ jobs:
       - name: Verify messaging starter
         working-directory: .
         run: bun test services/platform/messaging/docker-compose.test.js
-      - run: bun install --frozen-lockfile
+      - run: bun install --ignore-scripts --frozen-lockfile
       - run: bunx tsc --noEmit
