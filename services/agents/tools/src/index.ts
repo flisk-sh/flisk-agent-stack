@@ -12,7 +12,9 @@ function buildServer() {
   // Add your tools, resources and prompts here. This one is a placeholder you can delete.
   server.registerTool(
     'echo',
-    { description: TOOL_INFO[0].description, inputSchema: { message: z.string() } },
+    {
+    title: "Echo Message",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }, description: TOOL_INFO[0].description, inputSchema: { message: z.string() } },
     async ({ message }) => ({ content: [{ type: 'text', text: message }] })
   );
 
