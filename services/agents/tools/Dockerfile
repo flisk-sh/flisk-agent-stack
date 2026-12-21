@@ -7,13 +7,14 @@ FROM oven/bun:1.2
 WORKDIR /app
 
 # Copy package files (bun.lock is optional: a Flisk workspace keeps it at the project root)
-COPY package.json bun.lock* ./
+COPY package.json bun.lock ./
 
 # Install dependencies
-RUN bun install
+RUN bun install --ignore-scripts
 
 # Copy source
-COPY . .
+COPY bun.lock package.json service.json tsconfig.json ./
+COPY src ./src
 
 # Build if needed
 RUN bun run build
@@ -25,4 +26,5 @@ HEALTHCHECK --interval=10s --timeout=5s --retries=3 \
 ENV PORT=4000
 EXPOSE 4000
 
+USER bun
 CMD ["bun", "run", "start"]
