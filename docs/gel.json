@@ -59,7 +59,7 @@
     "crawl-trap": "report",
     "agent-surface": "report",
     "conflict-markers": "report",
-    "mcp-server": "report",
+    "mcp-server": "off",
     "os-command-path": "report",
     "js-regex-backtracking": "report",
     "docker-hardening": "report",
