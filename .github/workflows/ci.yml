@@ -43,8 +43,8 @@ jobs:
         with:
           bun-version: 1.4.3
       - run: bun install --ignore-scripts --frozen-lockfile
-      - run: bunx tsc --noEmit
-      - run: bunx vitest run
+      - run: bunx --no-install tsc --noEmit
+      - run: bunx --no-install vitest run
 
   tools:
     name: Tools
@@ -64,4 +64,4 @@ jobs:
         working-directory: .
         run: bun test services/platform/messaging/docker-compose.test.js
       - run: bun install --ignore-scripts --frozen-lockfile
-      - run: bunx tsc --noEmit
+      - run: bunx --no-install tsc --noEmit
