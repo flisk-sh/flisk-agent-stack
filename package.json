@@ -1,5 +1,6 @@
 {
   "name": "flisk-agent-stack",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
