@@ -9,11 +9,11 @@
     "start": "prisma migrate deploy"
   },
   "dependencies": {
-    "@prisma/client": "7.5.0"
+    "@prisma/client": "7.10.1"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.2",
-    "prisma": "7.5.0",
+    "@types/bun": "^1.5.0",
+    "prisma": "7.10.1",
     "typescript": "^5.7.2"
   }
 }
